@@ -58,6 +58,13 @@ export function Experience() {
         priority
         className="absolute inset-0 h-full w-full object-cover"
       />
+      <div
+        data-cursor="glass"
+        data-scene="light"
+        className="glass absolute left-1/2 top-1/2 w-[min(94vw,64rem)] -translate-x-1/2 -translate-y-1/2 px-[clamp(2rem,6vw,5rem)] py-[clamp(2.5rem,6vw,4.5rem)] text-center"
+      >
+        <NameContent />
+      </div>
     </main>
   );
 }

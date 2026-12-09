@@ -28,3 +28,18 @@ test("loads the pinned walkthrough shell without console errors", async ({ page 
 
   expect(errors).toEqual([]);
 });
+
+test("includes Julia's introduction in the initial HTML response", async ({ request }) => {
+  const response = await request.get("/");
+  const html = await response.text();
+
+  expect(response.ok()).toBeTruthy();
+  expect(html).toMatch(/<h1[^>]*>Julia Stille<\/h1>/);
+  expect(html).toContain("Fastighetsmäklare i Helsingborg");
+  expect(html).toContain("Engagemang, trygghet och ett personligt bemötande");
+  expect(html).toContain('property="og:image"');
+
+  const imageResponse = await request.get("/opengraph-image");
+  expect(imageResponse.ok()).toBeTruthy();
+  expect(imageResponse.headers()["content-type"]).toContain("image/png");
+});

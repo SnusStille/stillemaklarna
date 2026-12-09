@@ -11,14 +11,6 @@ export const metadata: Metadata = {
   description:
     "Lär känna Julia Stille, fastighetsmäklare i Helsingborg och nordvästra Skåne. Läs kundomdömen, upptäck tidigare försäljningar och kontakta Julia.",
   ...(SITE_URL ? { metadataBase: new URL(SITE_URL), alternates: { canonical: "/" } } : {}),
-  keywords: [
-    "Julia Stille",
-    "Julia Stille mäklare",
-    "Julia Stille Helsingborg",
-    "fastighetsmäklare Helsingborg",
-    "Julia Stille Ängelholm",
-    "Julia Stille Båstad",
-  ],
   openGraph: {
     title: "Julia Stille – Fastighetsmäklare i Helsingborg",
     description:
@@ -26,11 +18,20 @@ export const metadata: Metadata = {
     siteName: "Julia Stille",
     type: "website",
     locale: "sv_SE",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Julia Stille – fastighetsmäklare i Helsingborg",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Julia Stille – Fastighetsmäklare i Helsingborg",
     description: "Lär känna Julia Stille och kontakta henne om din bostadsaffär.",
+    images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
 };
