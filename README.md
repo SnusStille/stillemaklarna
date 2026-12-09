@@ -1,126 +1,102 @@
-# FORMA STUDIO
+# Julia Stille
 
-**Live: [forma-studio-ivory.vercel.app](https://forma-studio-ivory.vercel.app)**
-— deployed on Vercel; pushes to `main` deploy automatically.
+Personlig presentationssida för Julia Stille, fastighetsmäklare i Helsingborg.
+Projektet bevarar Forma Studios ursprungliga filmiska scrollupplevelse och
+anpassar panelernas innehåll, kontaktvägar och navigering till Julia.
 
-Portfolio site for a boutique architecture and interior design studio.
-The entire site is a single full-viewport experience: a house walkthrough
-video driven frame-by-frame by scroll, with glassmorphism panels surfacing
-at fixed points along the way. Three colours, two typefaces, and motion
-that behaves like a precision instrument.
+Kommersiell publicering är inte godkänd. Se [LEGAL.md](LEGAL.md) och
+[PRELAUNCH.md](PRELAUNCH.md) för rättighetsstatus och återstående kontroller.
+Källor och verifieringsdatum dokumenteras i [RESEARCH.md](RESEARCH.md).
 
 ## Stack
 
 - **Next.js 15** (App Router) + **React 19** + **TypeScript**
-- **Tailwind CSS v4** — theme tokens defined in `app/globals.css` via `@theme`
-- **GSAP 3** — `ScrollTrigger` pins the viewport and scrubs the video,
-  `quickTo` drives the cursor. (GSAP is fully free as of 2025.)
-- **Server Action** (`app/actions.ts`) handles the contact form.
+- **Tailwind CSS v4** — designtokens finns i `app/globals.css`.
+- **GSAP 3** — `ScrollTrigger` låser videoupplevelsen till scrollpositionen.
+- **Kontakt** sker via `tel:` och `mailto:`; sidan samlar inte in förfrågningar.
 
-## The scroll experience
+## Scrollupplevelsen
 
-On first load a **preloader** holds the screen: the exterior still
-(`public/images/preloader.jpg`) the walkthrough opens on, the studio name,
-and a thin rule that fills with real video buffering progress. Scroll is
-locked until enough of the video's head has buffered, then the preloader
-fades onto the identical first frame.
+En **preloader** visar samma exteriörbild som videon öppnar med, Julias namn
+och en tunn laddningsindikator. Scroll låses tills videon har buffrat
+tillräckligt och övergår sedan till den identiska första bildrutan.
 
-`components/Experience.tsx` pins the viewport for **600vh** of scroll.
-Scroll position maps to a progress value in `[0, 1]` that drives everything:
+`components/Experience.tsx` låser vyn under **600vh** scroll. Positionen
+mappas till ett värde mellan `0` och `1` som styr upplevelsen:
 
-- **Video scrub** — `/public/videos/walkthrough.mp4` never plays;
-  `currentTime` is tweened toward `progress × duration` on every scroll
-  update, so scrolling forward advances the walkthrough and scrolling
-  back retreats it.
-- **Panels** — five `.glass` panels each own a progress window
-  (`PANEL_RANGES`). Windows never overlap, so no two panels are visible
-  at once. Panels fade in/out on entering/leaving their window; panel 2
-  draws an underline, panel 3 counts its stats up from zero.
-- **Progress line** — a hairline on the right edge fills with progress.
-- **Scroll hint** — pulses at the start, fades permanently once the
-  user moves.
+- **Video** — `walkthrough.mp4` spelas inte upp automatiskt. Scrollpositionen
+  flyttar videons aktuella bildruta framåt eller bakåt.
+- **Paneler** — fem `.glass`-paneler visas i separata progressfönster
+  (`PANEL_RANGES`) och tonas in och ut.
+- **Förloppslinje** — en tunn linje längs högerkanten visar hur långt man kommit.
+- **Scrollhint** — visas i början och tonas bort när besökaren börjar scrolla.
 
-The navbar scrolls to fractions of the pin length (`SCROLL_TARGETS`)
-rather than to anchors, since the document is one pinned track. (On the
-mobile layout the same links fall back to real section anchors.)
+Navigeringen går till bestämda delar av den låsta sekvensen (`SCROLL_TARGETS`).
+På mobil används vanliga sektioner och ankarlänkar.
 
-## Performance tiers
+## Prestanda
 
-The experience adapts to the device rather than breaking on it:
+Upplevelsen anpassas efter enheten:
 
-- **Mobile / touch** (small screens or coarse pointers) — no video at
-  all. The exterior still becomes a fixed backdrop, the five glass
-  panels stack into normally-scrolled sections, and reveals are
-  IntersectionObserver + CSS opacity. No pinning, no scrubbing.
-- **Low-tier desktop** (≤4 cores, ≤4 GB device memory, or a constrained
-  connection via the Network Information API) — decodes the 720p
-  rendition (`walkthrough-720.mp4`, produced with `avconvert`), panel
-  transitions become opacity-only, and the glass drops backdrop blur
-  for a solid tint that keeps text above WCAG AA.
-- **High-tier desktop** — the full 1080p scrub with adaptive glass.
+- **Mobil och touch** — videon ersätts av en fast bakgrundsbild. Panelerna
+  staplas i vanliga sektioner och visas med IntersectionObserver.
+- **Enheter med lägre prestanda** — använder 720p-video, enklare övergångar
+  och en mörkare panelton utan bakgrundsoskärpa.
+- **Desktop** — den fullständiga scrollstyrda videon och panelupplevelsen.
 
-GSAP transitions set `will-change` only while animating and release it
-on complete; all ScrollTriggers and listeners are torn down on unmount.
+GSAP sätter `will-change` endast under övergångar. ScrollTriggers och
+lyssnare tas bort när komponenterna avmonteras.
 
-## Design system
+## Designsystem
 
-Three colours only. The glass panels are Apple-style material —
-`blur(20px) saturate(180%)`, hairline `rgba(255,255,255,0.15)` border,
-inset-only shadows — and adapt to the video behind them: white glass
-(`rgba(255,255,255,0.08)`) over dark scenes, dark glass
-(`rgba(0,0,0,0.25)`) over light ones. Brightness is sampled from the
-video frame under the active panel (tiny canvas, luminance average,
-hysteresis at 0.36/0.42 so mid-tones never flicker) — the flip point is
-where white text would stop passing WCAG AA. The opening name panel (and
-its preloader twin) is fixed dark glass and excluded from sampling: its
-backdrop is always the bright-skied exterior. All panel text carries a
-soft text-shadow for legibility on any frame.
+Färgpalett och glasmaterial ärvda från originaldesignen anpassar sig till
+ljusnivån i videobilden. Ingen ny logotyp eller arbetsgivarprofil har lagts till.
 
-| Token             | Value     | Use                        |
-| ----------------- | --------- | -------------------------- |
-| `--color-white`   | `#fafaf8` | Warm white — type on video |
-| `--color-charcoal`| `#111110` | Deep charcoal — base       |
-| `--color-concrete`| `#8a8a85` | Raw concrete — labels      |
+| Token | Värde | Användning |
+| --- | --- | --- |
+| `--color-white` | `#fafaf8` | Text ovanpå video |
+| `--color-charcoal` | `#111110` | Sidans grund |
+| `--color-concrete` | `#8a8a85` | Diskreta etiketter |
 
-**Type**
-- **PP Editorial New** — display headings (Ultralight 200 / Regular 400).
-- **Neue Montreal** — all UI text, captions, labels, body (Regular / Medium).
+**Typografi**
+- **PP Editorial New** — rubriker.
+- **Neue Montreal** — gränssnitt och brödtext.
 
-Both are loaded locally via `next/font/local` (`app/fonts.ts`).
+Typsnitten laddas lokalt via `next/font/local` (`app/fonts.ts`). Kontrollera
+kommersiella licenser före publicering; se [LEGAL.md](LEGAL.md).
 
 ## Structure
 
 ```
 app/
-  layout.tsx      # fonts, metadata, mounts <Cursor /> + <Navbar />
-  page.tsx        # renders <Experience />
-  actions.ts      # Server Action for the project-inquiry form
-  globals.css     # design tokens, base styles, .glass, cursor hiding
-  fonts.ts        # next/font/local declarations
-  fonts/          # PP Editorial New + Neue Montreal files
+  config/julia.ts # innehåll, kontaktuppgifter och källor
+  layout.tsx      # typsnitt, metadata, <Cursor /> och <Navbar />
+  page.tsx        # profil, strukturerad data och <Experience />
+  robots.ts       # robots.txt
+  sitemap.ts      # sitemap.xml när domän är konfigurerad
+  globals.css     # designtokens, basstilar och glasytor
+  fonts.ts        # next/font/local
+  fonts/          # lokala fontfiler; rättigheter behöver verifieras
 components/
-  Experience.tsx  # env detection + desktop (pinned scrub) & mobile layouts
-  panels.tsx      # shared panel content (name, philosophy, stats, works, contact)
-  Navbar.tsx      # transparent → frosted on scroll; scrolls to track positions
-  Cursor.tsx      # custom cursor (see below)
-public/videos/    # walkthrough.mp4 (1080p) + walkthrough-720.mp4 (low tier)
-public/images/    # preloader.jpg — exterior still shown while buffering
+  Experience.tsx  # desktopsekvens och mobilvy
+  panels.tsx      # sidans innehållspaneler
+  Navbar.tsx      # fast navigering
+  Footer.tsx      # kontakt, avsändare och källänkar
+  Cursor.tsx      # anpassad pekare
+public/videos/    # originalvideo; kommersiella rättigheter ej verifierade
+public/images/    # originalbilder; kommersiella rättigheter ej verifierade
 ```
 
 ## Custom cursor
 
-`components/Cursor.tsx` replaces the native cursor with a fine
-**crosshair** — four hairline arms around a hollow centre, like a
-drafting instrument. Position tracking is immediate (no easing, no lag).
+`components/Cursor.tsx` ersätter muspekaren med ett tunt hårkors på enheter
+med precisionspekare. Positionen följer pekaren direkt.
 
-- **Interactive** (`[data-cursor="cta"]`, links, buttons) — the sight
-  rotates 45° and contracts.
-- **Text** — becomes a thin I-beam sized from the hovered type: bar
-  height follows font-size, bar weight follows font-weight.
-- **Glass** (`[data-cursor="glass"]`) — the arms travel outward slowly,
-  as if measuring the surface.
+- **Interaktiva element** — hårkorset vrids och dras samman.
+- **Text** — pekaren blir en I-balk anpassad till textstorleken.
+- **Glasytor** — hårkorset öppnas upp.
 
-Fine pointers only; `prefers-reduced-motion` makes state changes instant.
+Endast precisionspekare påverkas. Reducerad rörelse respekteras.
 
 ## Development
 
@@ -129,14 +105,15 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
 npm start        # serve the production build
+npm run test:e2e # Playwright-smoketester
 ```
 
-## Notes
+Ange `NEXT_PUBLIC_SITE_URL` med den slutliga HTTPS-domänen för canonical,
+sitemap och robots. Utan värdet lämnas canonical och sitemap tomma i väntan på
+bekräftad domän.
 
-- **Fonts** — PP Editorial New and Neue Montreal (Pangram Pangram) are free
-  for personal use. Confirm proper licensing before any commercial deployment.
-- **Video** — `walkthrough.mp4` is scrubbed by scroll, so seek performance
-  depends on keyframe density. If scrubbing ever feels steppy, re-encode
-  with a short GOP (e.g. `ffmpeg … -g 8`).
-- The inquiry form's Server Action currently logs to the server; wire it to
-  a mailer or CRM before launch.
+## Publicering
+
+Publicera inte innan rättigheter till originalvideon, bilderna och typsnitten
+har klarerats. Kontrollera även Julias godkännande och arbetsgivarens regler.
+Se [PRELAUNCH.md](PRELAUNCH.md) för hela checklistan.

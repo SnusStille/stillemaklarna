@@ -4,46 +4,33 @@ import { Navbar } from "@/components/Navbar";
 import { Cursor } from "@/components/Cursor";
 import "./globals.css";
 
-/* Override with NEXT_PUBLIC_SITE_URL when the studio gets its own domain. */
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://forma-studio-ivory.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
-  title: "FORMA STUDIO — Architecture & Interior Design",
+  title: "Julia Stille – Fastighetsmäklare i Helsingborg",
   description:
-    "FORMA STUDIO is a boutique architecture and interior design practice in Copenhagen, est. 1998. We work in restraint, proportion and material — shaping space with intention.",
-  metadataBase: new URL(SITE_URL),
-  alternates: { canonical: "/" },
+    "Lär känna Julia Stille, fastighetsmäklare i Helsingborg och nordvästra Skåne. Läs kundomdömen, upptäck tidigare försäljningar och kontakta Julia.",
+  ...(SITE_URL ? { metadataBase: new URL(SITE_URL), alternates: { canonical: "/" } } : {}),
   keywords: [
-    "architecture",
-    "interior design",
-    "architecture studio",
-    "Copenhagen",
-    "FORMA STUDIO",
+    "Julia Stille",
+    "Julia Stille mäklare",
+    "Julia Stille Helsingborg",
+    "fastighetsmäklare Helsingborg",
+    "Julia Stille Ängelholm",
+    "Julia Stille Båstad",
   ],
   openGraph: {
-    title: "FORMA STUDIO — Architecture & Interior Design",
+    title: "Julia Stille – Fastighetsmäklare i Helsingborg",
     description:
-      "A boutique architecture and interior design practice working in restraint, proportion and material. Copenhagen, est. 1998.",
-    url: "/",
-    siteName: "FORMA STUDIO",
+      "Lär känna Julia Stille, fastighetsmäklare verksam i Helsingborg och nordvästra Skåne.",
+    siteName: "Julia Stille",
     type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: "/images/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "FORMA STUDIO — the exterior of a private residence at dusk",
-      },
-    ],
+    locale: "sv_SE",
   },
   twitter: {
     card: "summary_large_image",
-    title: "FORMA STUDIO — Architecture & Interior Design",
-    description:
-      "A boutique architecture and interior design practice working in restraint, proportion and material.",
-    images: ["/images/og.jpg"],
+    title: "Julia Stille – Fastighetsmäklare i Helsingborg",
+    description: "Lär känna Julia Stille och kontakta henne om din bostadsaffär.",
   },
   robots: { index: true, follow: true },
 };
@@ -59,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${editorial.variable} ${montreal.variable}`}>
+    <html lang="sv" className={`${editorial.variable} ${montreal.variable}`}>
       <body>
         <Cursor />
         <Navbar />

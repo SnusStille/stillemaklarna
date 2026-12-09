@@ -1,26 +1,22 @@
 "use client";
 
-import { useActionState } from "react";
-import { submitInquiry, type InquiryState } from "@/app/actions";
+import { julia } from "@/app/config/julia";
 
 /* Shared panel content — rendered inside the pinned desktop experience
    and the normally-scrolled mobile layout. `animated` marks the variants
    whose accents (underline draw, count-up) are driven by GSAP on desktop;
    the mobile layout renders them settled. */
 
-export const STATS = [
-  { label: "Projects", value: 142 },
-  { label: "Countries", value: 28 },
-  { label: "Awards", value: 6 },
-];
+function scrollToProgress(progress: number, anchor: string) {
+  if (document.querySelector('[data-experience="mobile"]')) {
+    document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  window.scrollTo({ top: progress * 6 * window.innerHeight, behavior: "smooth" });
+}
 
-export const WORKS = [
-  { name: "Casa Lumen", category: "Private Residence", year: "2023" },
-  { name: "The Quarry", category: "Cultural Pavilion", year: "2024" },
-  { name: "Atelier Grey", category: "Interior", year: "2021" },
-];
-
-const INITIAL: InquiryState = { status: "idle", message: "" };
+const actionClass =
+  "label inline-flex items-center gap-2 border-b border-white/45 pb-2 text-white transition-opacity duration-300 hover:opacity-60";
 
 export function NameContent({ heading = true }: { heading?: boolean }) {
   /* The preloader renders the same lockup, but the document's one <h1>
@@ -28,13 +24,26 @@ export function NameContent({ heading = true }: { heading?: boolean }) {
   const Tag = heading ? "h1" : "div";
   return (
     <>
-      <Tag className="display text-hero uppercase leading-[0.95]">
-        <span className="block">Forma</span>
-        <span className="block">Studio</span>
-      </Tag>
-      <p className="label mt-8 text-white/95">
-        Architecture &amp; Interior Design — Est. 1998
+      <Tag className="display text-hero leading-[0.95]">Julia Stille</Tag>
+      <p className="label mt-8 text-white/95">{julia.title}</p>
+      <p className="mx-auto mt-5 max-w-[42ch] text-base leading-relaxed text-white/95">
+        {julia.intro}
       </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
+        <a className={actionClass} href={`mailto:${julia.contact.email}`}>
+          Kontakta mig
+        </a>
+        <a
+          className={actionClass}
+          href="#about"
+          onClick={(event) => {
+            event.preventDefault();
+            scrollToProgress(0.245, "about");
+          }}
+        >
+          Lär känna mig
+        </a>
+      </div>
     </>
   );
 }
@@ -42,118 +51,109 @@ export function NameContent({ heading = true }: { heading?: boolean }) {
 export function PhilosophyContent({ animated }: { animated: boolean }) {
   return (
     <>
-      <h2 className="display text-title">We design spaces that endure.</h2>
+      <h2 className="display text-title">Din bostadsaffär. Mitt engagemang.</h2>
       <span
         className={`mt-5 block h-px w-full bg-white/80 ${
           animated ? "draw-line scale-x-0" : ""
         }`}
       />
       <p className="mt-6 max-w-[38ch] text-base leading-relaxed text-white/95">
-        Forma works at the meeting point of architecture and interior — one
-        continuous discipline, not two. We build slowly, precisely, and only
-        what deserves to remain.
+        {julia.about}
+      </p>
+      <p className="label mt-6 text-white/85">
+        Verksam i {julia.areas.join(" · ")}
       </p>
     </>
   );
 }
 
-export function StatsContent({ animated }: { animated: boolean }) {
+export function StatsContent() {
   return (
-    <div className="flex flex-col gap-[clamp(1.25rem,3.5vh,2.5rem)]">
-      {STATS.map((stat) => (
-        <div key={stat.label}>
-          <span className="label block text-white/95">{stat.label}</span>
-          {/* leading-none, not the display class's 0.92 — at these sizes a
-              sub-1 line-height lets glyphs paint outside their line box and
-              collide with the neighbouring labels. Sized against both axes
-              so the three stats always sit inside the viewport. */}
-          <span className="font-display mt-2 block text-[clamp(2.5rem,min(5.5vw,9svh),5rem)] font-extralight leading-none tracking-[-0.02em] tabular-nums">
-            {animated ? (
-              <span className="stat-num" data-target={stat.value}>
-                0
-              </span>
-            ) : (
-              stat.value
-            )}
-          </span>
-        </div>
-      ))}
+    <div className="flex flex-col gap-7">
+      <div>
+        <span className="label block text-white/95">Engagemang i varje affär</span>
+        <h2 className="display mt-3 text-title">Resultat som skapar förtroende.</h2>
+      </div>
+      <span className="block h-px w-full bg-white/70" />
+      <p className="max-w-[38ch] text-base leading-relaxed text-white/95">
+        Varje bostadsaffär har sina förutsättningar. Ta del av aktuella omdömen
+        och information direkt från Julias mäklarprofiler.
+      </p>
+      <a
+        href={julia.links.booli}
+        target="_blank"
+        rel="noreferrer"
+        className={actionClass}
+      >
+        Läs kundomdömen på Booli <span aria-hidden="true">↗</span>
+      </a>
+      <p className="label text-white/75">Källor senast kontrollerade {julia.sourceChecked}</p>
     </div>
   );
 }
 
 export function WorksContent() {
   return (
-    <>
-      <h2 className="display text-display uppercase">Selected Works</h2>
-      <ul className="mt-8">
-        {WORKS.map((work) => (
-          <li
-            key={work.name}
-            className="flex items-baseline justify-between gap-6 border-t border-white/15 py-4"
-          >
-            <span className="display text-heading">{work.name}</span>
-            <span className="label ml-auto text-white/95">{work.category}</span>
-            <span className="label text-white/95">{work.year}</span>
-          </li>
-        ))}
-      </ul>
-      <a
-        href="mailto:studio@formastudio.example?subject=Portfolio%20request"
-        data-cursor="cta"
-        className="label mt-8 inline-block text-white/95 transition-opacity duration-300 hover:opacity-60 [letter-spacing:0.18em]"
-      >
-        View All
-      </a>
-    </>
+    <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+      <section aria-labelledby="reviews-heading">
+        <p className="label text-white/85">Kundernas upplevelser</p>
+        <h2 id="reviews-heading" className="display mt-3 text-title">
+          Förtroende som betyder något.
+        </h2>
+        <p className="mt-5 max-w-[36ch] text-base leading-relaxed text-white/95">
+          Läs omdömen och lär känna Julia via hennes professionella profiler.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-x-7 gap-y-4">
+          <a className={actionClass} href={julia.links.booli} target="_blank" rel="noreferrer">
+            Läs kundomdömen <span aria-hidden="true">↗</span>
+          </a>
+          <a className={actionClass} href={julia.links.hemnet} target="_blank" rel="noreferrer">
+            Se mäklarprofil <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+      <section aria-labelledby="homes-heading" className="border-t border-white/20 pt-7 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+        <p className="label text-white/85">Bostäder</p>
+        <h2 id="homes-heading" className="display mt-3 text-title">
+          Hitta ditt nästa hem.
+        </h2>
+        <p className="mt-5 max-w-[36ch] text-base leading-relaxed text-white/95">
+          Aktuella bostäder och tidigare försäljningar finns på de officiella
+          mäklarprofilerna.
+        </p>
+        <div className="mt-6 flex flex-col items-start gap-4">
+          <a className={actionClass} href={julia.links.official} target="_blank" rel="noreferrer">
+            Se aktuella bostäder <span aria-hidden="true">↗</span>
+          </a>
+          <a className={actionClass} href={julia.links.booli} target="_blank" rel="noreferrer">
+            Se tidigare försäljningar <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </div>
   );
 }
 
 export function ContactContent() {
-  const [inquiry, formAction, pending] = useActionState(submitInquiry, INITIAL);
-
   return (
     <>
-      <h2 className="display text-title">Start a project.</h2>
-
-      {inquiry.status === "sent" ? (
-        <p className="mt-8 text-base text-white/95">{inquiry.message}</p>
-      ) : (
-        <form action={formAction} className="mt-8">
-          <div className="flex items-end gap-4">
-            <input
-              type="email"
-              name="email"
-              required
-              placeholder="Your email"
-              aria-label="Your email"
-              className="w-full border-0 border-b border-white/40 bg-transparent py-2 text-base text-white outline-none transition-colors duration-300 placeholder:text-white/75 focus:border-white/80"
-            />
-            <button
-              type="submit"
-              disabled={pending}
-              data-cursor="cta"
-              className="label shrink-0 pb-2 text-white transition-opacity duration-300 hover:opacity-60 disabled:opacity-40"
-            >
-              {pending ? "Sending" : "Send"}
-            </button>
-          </div>
-          {inquiry.status === "error" && (
-            <p className="mt-3 text-sm text-white/95">{inquiry.message}</p>
-          )}
-        </form>
-      )}
-
-      <div className="mt-10 text-base text-white/95">
-        <a
-          href="mailto:studio@formastudio.example"
-          data-cursor="cta"
-          className="transition-colors duration-300 hover:text-white"
-        >
-          studio@formastudio.example
+      <p className="label text-white/85">Julia Stille · {julia.role}</p>
+      <h2 className="display mt-3 text-title">Låt oss prata om ditt nästa steg.</h2>
+      <p className="mt-5 text-base text-white/95">Helsingborg och nordvästra Skåne</p>
+      <div className="mt-8 flex flex-wrap gap-x-8 gap-y-5">
+        <a className={actionClass} href={`tel:${julia.contact.phoneHref}`}>
+          Ring Julia
         </a>
-        <br />
-        Copenhagen
+        <a className={actionClass} href={`mailto:${julia.contact.email}`}>
+          Skicka e-post
+        </a>
+        <a className={actionClass} href={julia.links.official} target="_blank" rel="noreferrer">
+          Boka en värdering <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div className="mt-8 flex flex-col gap-1 text-base text-white/90">
+        <a href={`tel:${julia.contact.phoneHref}`}>{julia.contact.phone}</a>
+        <a href={`mailto:${julia.contact.email}`}>{julia.contact.email}</a>
       </div>
     </>
   );

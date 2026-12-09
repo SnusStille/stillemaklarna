@@ -15,16 +15,16 @@ test("loads the pinned walkthrough shell without console errors", async ({ page 
   });
 
   await page.goto("/");
-  await expect(page).toHaveTitle(/FORMA STUDIO/);
+  await expect(page).toHaveTitle(/Julia Stille/);
   await expect(page.locator("main#top video")).toHaveAttribute(
     "src",
     /walkthrough(-720)?\.mp4$/
   );
 
   const nav = page.locator("header nav");
-  await expect(nav.getByRole("button", { name: "Studio", exact: true })).toBeVisible();
-  await expect(nav.getByRole("button", { name: "Works", exact: true })).toBeVisible();
-  await expect(nav.getByRole("button", { name: "Contact", exact: true })).toBeVisible();
+  await expect(nav.getByRole("button", { name: "Om Julia", exact: true })).toBeVisible();
+  await expect(nav.getByRole("button", { name: "Omdömen", exact: true })).toBeVisible();
+  await expect(nav.getByRole("button", { name: "Kontakt", exact: true })).toBeVisible();
 
   expect(errors).toEqual([]);
 });

@@ -7,9 +7,9 @@ import { PIN_LENGTH, SCROLL_TARGETS } from "@/components/Experience";
    progress fractions along it. The mobile layout stacks real sections,
    so the same links fall back to their anchors. */
 const LINKS = [
-  { label: "Studio", to: SCROLL_TARGETS.studio, anchor: "studio" },
-  { label: "Works", to: SCROLL_TARGETS.works, anchor: "works" },
-  { label: "Contact", to: SCROLL_TARGETS.contact, anchor: "contact" },
+  { label: "Om Julia", to: SCROLL_TARGETS.studio, anchor: "about" },
+  { label: "Omdömen", to: SCROLL_TARGETS.works, anchor: "experience" },
+  { label: "Kontakt", to: SCROLL_TARGETS.contact, anchor: "contact" },
 ];
 
 function scrollToProgress(fraction: number, anchor?: string) {
@@ -55,15 +55,14 @@ export function Navbar() {
         }`}
       >
         <nav className="gutter flex h-16 items-center justify-between">
-          {/* Studio mark — small caps, no icon */}
           <button
             type="button"
             onClick={() => scrollToProgress(0)}
             data-cursor="cta"
             className="label text-white transition-opacity duration-300 hover:opacity-60"
-            aria-label="FORMA STUDIO — back to start"
+            aria-label="Julia Stille – till sidans början"
           >
-            Forma Studio
+            Julia Stille
           </button>
 
           {/* Desktop links */}
@@ -91,7 +90,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
-            Menu
+            Meny
           </button>
         </nav>
       </header>
@@ -103,6 +102,7 @@ export function Navbar() {
           open ? "pointer-events-auto" : "pointer-events-none"
         }`}
         aria-hidden={!open}
+        inert={!open}
       >
         {/* Backdrop */}
         <button
@@ -121,14 +121,14 @@ export function Navbar() {
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="label text-concrete">Forma Studio</span>
+            <span className="label text-concrete">Julia Stille</span>
             <button
               type="button"
               onClick={() => setOpen(false)}
               data-cursor="cta"
               className="label text-charcoal"
             >
-              Close
+              Stäng
             </button>
           </div>
 
@@ -154,7 +154,7 @@ export function Navbar() {
           </ul>
 
           <div className="label text-concrete">
-            Est. 1998 — By appointment
+            Fastighetsmäklare · Helsingborg
           </div>
         </div>
       </div>

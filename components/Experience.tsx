@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { detectEnv, type Env } from "@/lib/env";
 import { createSceneSampler } from "@/lib/sceneSampler";
@@ -49,10 +50,12 @@ export function Experience() {
      on, so whichever experience mounts is visually continuous. */
   return (
     <main id="top" className="relative h-svh overflow-hidden bg-charcoal text-white">
-      <img
+      <Image
         src="/images/preloader.jpg"
         alt=""
-        fetchPriority="high"
+        fill
+        sizes="100vw"
+        priority
         className="absolute inset-0 h-full w-full object-cover"
       />
     </main>
@@ -99,10 +102,12 @@ function MobileExperience() {
       {/* Static full-viewport backdrop — the house exterior. A uniform dim
           keeps the glass text legible at every scroll position. */}
       <div className="fixed inset-0" aria-hidden>
-        <img
+        <Image
           src="/images/preloader.jpg"
           alt=""
-          fetchPriority="high"
+          fill
+          sizes="100vw"
+          priority
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-charcoal/35" />
@@ -115,7 +120,7 @@ function MobileExperience() {
           </div>
         </section>
 
-        <section id="studio" className={section}>
+        <section id="about" className={section}>
           <div data-scene="light" className={card}>
             <PhilosophyContent animated={false} />
           </div>
@@ -123,11 +128,11 @@ function MobileExperience() {
 
         <section className={section}>
           <div data-scene="light" className={card}>
-            <StatsContent animated={false} />
+            <StatsContent />
           </div>
         </section>
 
-        <section id="works" className={section}>
+        <section id="experience" className={section}>
           <div data-scene="light" className={card}>
             <WorksContent />
           </div>
@@ -219,21 +224,6 @@ function DesktopExperience({ low }: { low: boolean }) {
               }
             );
           }
-        }
-        if (idx === 2) {
-          panel.querySelectorAll<HTMLElement>(".stat-num").forEach((el, i) => {
-            const target = Number(el.dataset.target ?? 0);
-            const counter = { v: 0 };
-            gsap.to(counter, {
-              v: target,
-              duration: reduce ? 0 : 1.4,
-              delay: reduce ? 0 : 0.15 * i,
-              ease: "power2.out",
-              onUpdate: () => {
-                el.textContent = String(Math.round(counter.v));
-              },
-            });
-          });
         }
       };
 
@@ -392,7 +382,7 @@ function DesktopExperience({ low }: { low: boolean }) {
           data-center="y"
           className="panel glass pointer-events-auto absolute right-[clamp(1.25rem,4vw,4rem)] top-1/2 w-[min(84vw,22rem)] p-[clamp(2rem,3.5vw,3rem)]"
         >
-          <StatsContent animated />
+          <StatsContent />
         </div>
 
         {/* 4 — living space: selected works */}
@@ -423,17 +413,19 @@ function DesktopExperience({ low }: { low: boolean }) {
 
       {/* Scroll hint — pulses at the start, gone once the user moves */}
       <div className="scroll-hint pulse-soft label pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 text-white">
-        Scroll to Explore ↓
+        Skrolla för att upptäcka ↓
       </div>
 
       {/* Preloader — the exterior still the walkthrough opens on. Fades
           out onto the identical first video frame once enough of the
           walkthrough has buffered. */}
       <div className="preloader absolute inset-0 z-40 bg-charcoal">
-        <img
+        <Image
           src="/images/preloader.jpg"
           alt=""
-          fetchPriority="high"
+          fill
+          sizes="100vw"
+          priority
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="preloader-content absolute inset-0 flex flex-col items-center justify-center gap-8 opacity-0">
