@@ -9,7 +9,7 @@ Detta är en teknisk arbetsanteckning, inte juridisk rådgivning. Kommersiell pu
 
 ## Bilder, video, typsnitt och övriga resurser
 
-- `public/images/preloader.jpg`, `public/images/og.jpg`, `public/videos/walkthrough.mp4` och `public/videos/walkthrough-720.mp4` kommer från originalprojektet. Deras kommersiella rättigheter har inte verifierats. De ligger kvar för lokal utveckling; `og.jpg` används inte i metadata.
+- `public/images/preloader.jpg`, `public/images/og.jpg`, `public/videos/walkthrough.mp4` och `public/videos/walkthrough-720.mp4` kommer från originalprojektet. Deras kommersiella rättigheter har inte verifierats. WebP-bilder och den komprimerade husfilmen bygger på dessa resurser och omfattas av samma rättighetskontroll; `og.jpg` används inte i metadata.
 - Typsnitten PP Editorial New och Neue Montreal ligger lokalt i `app/fonts/`. README anger personlig användning, men kommersiell licens och licensens omfattning är inte verifierade. Inga fontfiler har tagits bort.
 - Inga externa fotografier, logotyper, bostadsbilder, planritningar eller recensionbilder har lagts till.
 - Saknas skriftligt klarerade rättigheter till originalresurserna är detta ett publiceringshinder. Ersätt då resurserna med material som Julia/Stilledev äger eller har licens att använda.
@@ -35,7 +35,7 @@ Detta är en teknisk arbetsanteckning, inte juridisk rådgivning. Kommersiell pu
 
 ## Integritet och säkerhet
 
-- Kontakt sker via vanliga `tel:`- och `mailto:`-länkar. Det finns inget formulär, leadregister, analysverktyg, marknadsföringspixel eller cookiehantering i implementationen.
+- Kontakt sker via vanliga `tel:`- och `mailto:`-länkar. Val för värderingsförfrågan finns endast i den öppna dialogen. Besökaren väljer själv om texten ska kopieras eller öppnas i en extern mejlapp och skickas. Sidan har inget leadregister, analysverktyg, marknadsföringspixel eller cookiehantering.
 - Länkar öppnas endast på användarens initiativ. Inga externa skript eller API-anrop har lagts till.
 - Kontaktuppgifterna är de professionella uppgifter som visas på den officiella mäklarprofilen. Inga privata kontaktuppgifter har lagts till.
 - Om spårning, formulär eller bokningsfunktion läggs till krävs en ny bedömning av rättslig grund, integritetsinformation, lagring och samtycke.

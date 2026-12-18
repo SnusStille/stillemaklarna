@@ -9,8 +9,8 @@ export default function OpenGraphImage() {
   return new ImageResponse(
     <div
       style={{
-        backgroundColor: "#111110",
-        color: "#fafaf8",
+        backgroundColor: "#192c28",
+        color: "#f8f6f0",
         display: "flex",
         flexDirection: "column",
         height: "100%",

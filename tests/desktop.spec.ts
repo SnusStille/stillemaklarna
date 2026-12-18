@@ -1,14 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-/* Runs under the desktop-chromium project (1280x800, configured in
-   playwright.config.ts). Deliberately does not assert the scroll-scrub
-   video-frame position or the canvas-based scene-tint sampling — both
-   depend on real video decode/paint timing, a known flake source in
-   headless CI Chromium (CI runners also commonly trip the "low tier"
-   cores<=4 threshold, so don't assume a specific video rendition either).
-   This is a light structural pass only. */
 
-test("loads the pinned walkthrough shell without console errors", async ({ page }) => {
+test("loads the house tour without console errors", async ({ page }) => {
   const errors: string[] = [];
   page.on("console", (msg) => {
     if (msg.type() === "error") errors.push(msg.text());
@@ -42,4 +35,17 @@ test("includes Julia's introduction in the initial HTML response", async ({ requ
   const imageResponse = await request.get("/opengraph-image");
   expect(imageResponse.ok()).toBeTruthy();
   expect(imageResponse.headers()["content-type"]).toContain("image/png");
+});
+
+test("browses rooms and switches guides without downloading the film", async ({ page }) => {
+  const filmRequests: string[] = [];
+  page.on("request", r => { if (r.url().endsWith(".mp4")) filmRequests.push(r.url()); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Nästa bild" }).click();
+  await expect(page.getByRole("button", {name: "Visa entré"})).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByRole("button", {name: "Visa fasad"})).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", {name:"Köpa",exact:true}).click();
+  await expect(page.getByText("Hitta hem på dina villkor.")).toBeVisible();
+  expect(filmRequests).toEqual([]);
 });

@@ -1,16 +1,16 @@
+import { siteUrl } from "./config/site";
 import type { Metadata, Viewport } from "next";
 import { editorial, montreal } from "./fonts";
 import { Navbar } from "@/components/Navbar";
-import { Cursor } from "@/components/Cursor";
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
   title: "Julia Stille – Fastighetsmäklare i Helsingborg",
   description:
     "Lär känna Julia Stille, fastighetsmäklare i Helsingborg och nordvästra Skåne. Läs kundomdömen, upptäck tidigare försäljningar och kontakta Julia.",
-  ...(SITE_URL ? { metadataBase: new URL(SITE_URL), alternates: { canonical: "/" } } : {}),
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Julia Stille – Fastighetsmäklare i Helsingborg",
     description:
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111110",
-  colorScheme: "dark",
+  themeColor: "#162621",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -49,7 +49,6 @@ export default function RootLayout({
   return (
     <html lang="sv" className={`${editorial.variable} ${montreal.variable}`}>
       <body>
-        <Cursor />
         <Navbar />
         {children}
       </body>

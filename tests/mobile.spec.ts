@@ -1,10 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-/* Runs under the mobile-chromium project (iPhone 13 emulation, configured
-   in playwright.config.ts). This is the primary smoke target: the mobile
-   layout has no video, no ScrollTrigger pin, no canvas sampling — it's
-   IntersectionObserver reveals only, so it's deterministic and fast in
-   headless Chromium. */
 
 test("loads the Swedish profile and exposes mobile navigation and contact links", async ({ page }) => {
   const errors: string[] = [];
@@ -36,4 +31,25 @@ test("loads the Swedish profile and exposes mobile navigation and contact links"
   );
 
   expect(errors).toEqual([]);
+});
+
+test("prepares a valuation request locally and allows edits", async ({ page }) => {
+  await page.goto("/");
+  const book = page.getByRole("button", { name: "Boka värdering" }).first();
+  await book.click();
+  const panel = page.getByRole("dialog");
+  for (const name of ["Villa", "Båstad", "Längre fram", "Granska förfrågan"]) {
+    await panel.getByRole("button", {name,exact:true}).click();
+  }
+  const link = panel.getByRole("link", {name:"Öppna mejl"});
+  const url = new URL((await link.getAttribute("href"))!);
+  expect(url.protocol).toBe("mailto:");
+  expect(url.pathname).toBe("julia.stille@skandiamaklarna.se");
+  expect(url.searchParams.get("body")).toMatch(/Villa.*Båstad.*Längre fram/s);
+  await panel.getByText("Ändra svar").click();
+  await expect(panel.getByText("Villa",{exact:true})).toHaveAttribute("aria-pressed","true");
+  await page.keyboard.press("Escape");
+  await expect(panel).not.toBeVisible();
+  await expect(book).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
